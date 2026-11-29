@@ -29,7 +29,7 @@ jobs:
       - name: Check visualizer traces
         run: python traces/build.py --check
       - name: Build site
-        run: python -m mkdocs build --strict
+        run: python -m zensical build --strict
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

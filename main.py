@@ -65,7 +65,9 @@ def _pretty_uri(src_uri: str) -> str:
 
 def _current_dir(env) -> str:
     page = getattr(env, "page", None)
-    current_uri = getattr(getattr(page, "file", None), "src_uri", "index.md")
+    current_uri = getattr(getattr(page, "file", None), "src_uri", None)
+    if not current_uri:
+        current_uri = getattr(page, "path", None) or "index.md"
     return posixpath.dirname(current_uri) or "."
 
 
@@ -77,7 +79,7 @@ def _href(env, src_uri: str) -> str:
 
 
 def _md_href(env, src_uri: str) -> str:
-    return posixpath.relpath(src_uri, start=_current_dir(env))
+    return _href(env, src_uri)
 
 
 def _rating(value) -> int | None:

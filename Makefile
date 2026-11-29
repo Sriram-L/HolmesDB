@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 PIP ?= $(PY) -m pip
-MKDOCS ?= $(PY) -m mkdocs
+ZENSICAL ?= $(PY) -m zensical
 PAGE ?=
 
 .PHONY: install serve build check traces check-traces fonts clean
@@ -9,10 +9,10 @@ install:
 	$(PIP) install -r requirements-dev.txt
 
 serve:
-	$(MKDOCS) serve
+	$(ZENSICAL) serve
 
 build: check
-	$(MKDOCS) build --strict
+	$(ZENSICAL) build --strict
 
 check:
 	$(PY) scripts/check_frontmatter.py

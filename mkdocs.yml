@@ -10,7 +10,7 @@ watch:
 theme:
   name: material
   font: false
-  # variant: classic  # for the Zensical evaluation in styling.md §1
+  variant: classic
   features:
     - navigation.tabs
     - navigation.sections

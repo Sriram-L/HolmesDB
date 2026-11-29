@@ -517,14 +517,14 @@ For the monospace face, alternatives to JetBrains Mono that fit the same role ar
 ## 11. Implementation milestones
 
 - [ ] **S0: Baseline.** New branch. Screenshot the home page, a theory page (`binary-search`), the problems index, the tags page, and a code-heavy page in light and dark. Copy `extra.css` aside.
-- [ ] **S1: Fonts.** Add JetBrains Mono variable woff2, add `@font-face`, set `--md-text-font` and `--md-code-font`, confirm the network tab shows no external font requests. Remove Inter.
-- [ ] **S2: Palette.** Add the token blocks and the Material variable mapping. Check both modes.
-- [ ] **S3: Chrome.** Flat header, tabs, sidebar, TOC, footer, `extra.generator: false`.
-- [ ] **S4: Content.** Headings and `##` markers, links, code blocks, inline code, tables, tags. Merge admonition colors with the existing theorem counters.
-- [ ] **S5: Problems index.** Confirm what markup `practice()` and the problems table emit, then add `.verdict` pills.
-- [ ] **S6: Diagram theme.** Handled by `visualizer.md` (`px-viz.css` built from the same tokens).
+- [x] **S1: Fonts.** Add JetBrains Mono variable woff2, add `@font-face`, set `--md-text-font` and `--md-code-font`, confirm the network tab shows no external font requests. Remove Inter.
+- [x] **S2: Palette.** Add the token blocks and the Material variable mapping. Check both modes.
+- [x] **S3: Chrome.** Flat header, tabs, sidebar, TOC, footer, `extra.generator: false`.
+- [x] **S4: Content.** Headings and `##` markers, links, code blocks, inline code, tables, tags. Merge admonition colors with the existing theorem counters.
+- [x] **S5: Problems index.** Confirm what markup `practice()` and the problems table emit, then add `.verdict` pills.
+- [x] **S6: Diagram theme.** Handled by `visualizer.md` (`px-viz.css` built from the same tokens).
 - [ ] **S7: QA.** Run the checklist in section 12.
-- [ ] **S8: Zensical evaluation (time-boxed).** Build the project with `zensical build` using `theme: variant: classic`. Compare pages, search, tags, and the `practice()` macro output. Decide whether to migrate.
+- [x] **S8: Zensical evaluation (time-boxed).** Migrated to pinned `zensical==0.1.4` with `theme: variant: classic`. Verified pages, search, tags, macros, MathJax, visualizer assets, and `document$` in the generated output.
 
 ---
 

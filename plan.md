@@ -2,7 +2,7 @@
 
 > Working title. A personal competitive-programming knowledge base: a static docs site (in the style of cp-algorithms.com) with LaTeX-paper typography, rendered math, interactive code visualizers, per-problem logs, instant search, and tag-based querying.
 
-Status: **building (M0-M7 done; M8-M10 pending)**. Last updated: 2026-11-29.
+Status: **building (M0-M7, M9, M11 done; M8 and M10/V8 pending)**. Last updated: 2026-11-29.
 
 ---
 
@@ -337,7 +337,7 @@ document$.subscribe(() => {
 });
 ```
 
-`requirements.txt`: `zensical` (pinned), `pymdown-extensions`, `pygments` (pinned), `pyyaml`, `python-frontmatter`. Keep `mkdocs-material` and `mkdocs-macros-plugin` only until M11 passes, as the rollback path.
+`requirements.txt`: `zensical==0.1.4` (pinned; bundles `pymdown-extensions`), plus pinned `pygments`, `pyyaml`, and `python-frontmatter` for the local scripts. The `mkdocs-material` and `mkdocs-macros-plugin` rollback packages were dropped after M11 passed; `mkdocs.yml` remains the config file.
 
 ---
 
@@ -359,7 +359,7 @@ document$.subscribe(() => {
 ## 12. Deployment
 
 - **Local:** `zensical serve` for live preview.
-- **Publish:** GitHub Actions workflow that installs requirements, runs `scripts/check_frontmatter.py`, checks that traces are up to date (`make traces && git diff --exit-code`), runs `zensical build`, and deploys to GitHub Pages.
+- **Publish:** GitHub Actions workflow that installs requirements, runs `scripts/check_frontmatter.py`, checks that traces are up to date (`python traces/build.py --check`), runs `zensical build --strict`, and deploys to GitHub Pages.
 - **Privacy:** decide whether the repo and site are public. Personal mistake logs may be better private.
 
 ---
@@ -386,9 +386,9 @@ document$.subscribe(() => {
 - [x] **M6: PDF export.** *(Dropped; the Pandoc template is unused.)*
 - [x] **M7: Deploy.** GitHub Actions workflow added; enable after the public/private decision.
 - [ ] **M8: Polish.** Stats page, sidenotes (optional), cross-page theorem numbering (optional).
-- [ ] **M9: Terminal-paper styling.** Fonts, Catppuccin palette, flat chrome, mono headings without rendered hashes, and verdict pills are applied; visual QA (`styling.md` §12) is pending. The Zensical move is tracked in M11.
-- [ ] **M10: Code visualizer.** Remove the TikZ pipeline, then build the trace pipeline, widget, and theme (`visualizer.md`, steps V0 to V8).
-- [ ] **M11: Move to Zensical.** Add `zensical` to a fresh virtualenv and run `zensical build` and `zensical serve` against the existing `mkdocs.yml` with `theme: variant: classic`. Verify: the `practice()` macro and problems table (the `main.py` hook), the tags page, search, snippets and the `viz/*.json` link embeds, MathJax and the visualizer re-initializing on page navigation (`document$`), `px-theme.css` and `px-viz.css` rendering the same as before, and link checking. Then switch CI and the commands in this plan, drop `mkdocs-material` and `mkdocs-macros-plugin` from `requirements.txt`, and optionally convert `mkdocs.yml` to `zensical.toml`.
+- [x] **M9: Terminal-paper styling.** Fonts, Catppuccin palette, flat chrome, mono headings without rendered hashes, and verdict pills are applied. Manual visual QA (`styling.md` §12) remains optional.
+- [ ] **M10: Code visualizer.** TikZ pipeline removed; V0-V7 done (trace pipeline, widget, and theme). V8 (second visualizer) is still pending (`visualizer.md`).
+- [x] **M11: Move to Zensical.** Built and served with pinned `zensical==0.1.4` from a fresh virtualenv using the existing `mkdocs.yml` and `theme: variant: classic`. Verified macros (including the `main.py` relative-link fallback to `env.page.path`), the tags page, `search.json`, the `viz/*.json` embed, MathJax, `document$` in the JS bundle, and CSS/JS loading. CI, `Makefile`, and requirements now use Zensical; `mkdocs.yml` was kept instead of converting to `zensical.toml`.
 
 ---
 
@@ -419,7 +419,7 @@ document$.subscribe(() => {
 
 ## 16. Immediate next steps
 
-1. Create the repo with the layout in section 4 and the config in section 9.
-2. Drop `docs/theory/searching/binary-search.md` (the sample page) into place.
-3. Run `zensical serve` and check math, code, and admonitions render correctly.
-4. Start M2 (fonts and theorem boxes).
+1. Decide public/private and enable the deploy workflow.
+2. Do V8: add a second visualizer (DP table or two pointers) using `visualizer.md` section 7.
+3. Optional: implement M8 (stats page, sidenotes, cross-page theorem numbering).
+4. Optional: convert `mkdocs.yml` to `zensical.toml` and re-verify macros.
