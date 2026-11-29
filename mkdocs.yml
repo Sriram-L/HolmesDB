@@ -1,0 +1,97 @@
+site_name: Project X
+site_description: A personal competitive-programming knowledge base
+docs_dir: docs
+site_dir: site
+
+watch:
+  - main.py
+  - scripts/tags.txt
+
+theme:
+  name: material
+  font: false
+  # variant: classic  # for the Zensical evaluation in styling.md §1
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: white
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: black
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+nav:
+  - Home: index.md
+  - Theory:
+      - theory/index.md
+      - Binary search: theory/searching/binary-search.md
+  - Problems:
+      - problems/index.md
+      - CF 1850D: problems/codeforces/1850D.md
+      - CF 1201C: problems/codeforces/1201C.md
+      - CF 670D2: problems/codeforces/670D2.md
+      - CSES 1620: problems/cses/1620.md
+      - CSES 1085: problems/cses/1085.md
+  - Library:
+      - library/index.md
+      - first_true: library/first_true.md
+  - Tags: tags.md
+
+plugins:
+  - search
+  - tags
+  - macros:
+      module_name: main
+
+markdown_extensions:
+  - admonition
+  - tables
+  - footnotes
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+extra:
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/px-theme.css
+  - stylesheets/px-viz.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/tables.js
+  - javascripts/visualizer.js

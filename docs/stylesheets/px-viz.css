@@ -1,0 +1,109 @@
+/* ============================================================
+   px-viz.css: code visualizer. No color literals; tokens only.
+   ============================================================ */
+
+/* shown only until the script mounts the widget */
+a.px-viz { font-family: var(--px-mono); font-size: 0.85em; }
+a.px-viz .px-viz__error { color: var(--px-red); }
+
+div.px-viz {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  border: 1px solid var(--px-rule);
+  border-radius: var(--px-radius);
+  background: var(--px-bg);
+  color: var(--px-fg);
+  font-family: var(--px-mono);
+  font-size: 0.72rem;
+  text-align: left;
+}
+div.px-viz:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 2px; }
+
+/* ---------- header and control bar ---------- */
+.px-viz__head,
+.px-viz__bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0.8rem; }
+.px-viz__head { justify-content: space-between; color: var(--px-muted); border-bottom: 1px solid var(--px-rule); }
+.px-viz__bar  { flex-wrap: wrap; border-top: 1px solid var(--px-rule); }
+
+/* ---------- body: code | view ---------- */
+.px-viz__body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@container (max-width: 560px) {
+  .px-viz__body { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .px-viz .highlight { border-right: 0; border-bottom: 1px solid var(--px-rule); }
+}
+
+/* ---------- code panel (token colors come from the existing .highlight rules) ---------- */
+.md-typeset .px-viz .highlight {
+  margin: 0; border: 0; border-radius: 0;
+  border-right: 1px solid var(--px-rule);
+  background: var(--px-bg-code);
+  overflow-x: auto;
+}
+.px-viz__code pre  { margin: 0; padding: 0.4rem 0; background: transparent; }
+.px-viz__code code { display: block; padding: 0; background: transparent; font-size: 0.82em; line-height: 1.6; }
+.px-viz__line { display: grid; grid-template-columns: 2.6em 1fr; white-space: pre; border-left: 2px solid transparent; }
+.px-viz__ln   { padding-right: 0.8em; text-align: right; color: var(--px-muted); user-select: none; }
+.px-viz__line.is-active {
+  background: color-mix(in srgb, var(--px-accent) 14%, transparent);
+  border-left-color: var(--px-accent);
+}
+
+/* ---------- right side ---------- */
+.px-viz__side { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.8rem; min-width: 0; }
+.px-viz__view { overflow-x: auto; }
+.px-viz__view svg { display: block; }
+
+.px-viz .cell rect { fill: transparent; stroke: var(--px-muted); stroke-width: 1; }
+.px-viz .cell text { fill: var(--px-fg); font: 600 13px var(--px-mono); text-anchor: middle; dominant-baseline: central; }
+.px-viz .cell.is-dead rect  { fill: var(--px-bg-code); stroke: var(--px-rule); }
+.px-viz .cell.is-dead text  { fill: var(--px-muted); font-weight: 400; }
+.px-viz .cell.is-probe rect { stroke: var(--px-blue); stroke-width: 2; }
+.px-viz .cell.is-answer rect { stroke: var(--px-green); stroke-width: 2; }
+.px-viz .cell.is-answer text { fill: var(--px-green); }
+.px-viz .idx { fill: var(--px-muted); font: 400 11px var(--px-mono); text-anchor: middle; }
+
+.px-viz .ptr line { stroke: currentColor; stroke-width: 2; }
+.px-viz .ptr polygon { fill: currentColor; }
+.px-viz .ptr text { fill: currentColor; font: 600 11px var(--px-mono); }
+.px-viz .ptr { transition: transform 0.18s ease; }
+.px-viz .c-accent { color: var(--px-accent); }
+.px-viz .c-blue   { color: var(--px-blue); }
+.px-viz .c-green  { color: var(--px-green); }
+.px-viz .c-orange { color: var(--px-orange); }
+.px-viz .c-muted  { color: var(--px-muted); }
+
+/* ---------- variables and note ---------- */
+.px-viz__vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.4rem; }
+.px-viz__var {
+  display: flex; justify-content: space-between; gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--px-rule); border-radius: var(--px-radius);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+.px-viz__var b { color: var(--px-muted); font-weight: 500; }
+.px-viz__var.is-changed {
+  border-color: var(--px-accent);
+  background: color-mix(in srgb, var(--px-accent) 14%, transparent);
+  transition: none;
+}
+.px-viz__note { margin: 0; min-height: 2.9em; font-family: var(--px-serif); font-size: 1.2em; line-height: 1.45; }
+
+/* ---------- controls ---------- */
+.px-viz__btn {
+  font: inherit; color: var(--px-fg); background: transparent; cursor: pointer;
+  border: 1px solid var(--px-rule); border-radius: var(--px-radius); padding: 0.2rem 0.6rem;
+}
+.px-viz__btn:hover { border-color: var(--px-accent); color: var(--px-accent); }
+.px-viz__btn:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 2px; }
+.px-viz__btn:disabled { color: var(--px-muted); cursor: default; border-color: var(--px-rule); }
+.px-viz__range { flex: 1 1 8rem; accent-color: var(--px-accent); }
+.px-viz__speed {
+  font: inherit; color: var(--px-fg); background: var(--px-bg); cursor: pointer;
+  border: 1px solid var(--px-rule); border-radius: var(--px-radius); padding: 0.15rem 0.3rem;
+}
+.px-viz__hint { color: var(--px-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .px-viz * { transition: none !important; }
+}

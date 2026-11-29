@@ -1,0 +1,17 @@
+# Controlled tag vocabulary. One tag per line; blank lines and # comments are ignored.
+binary-search
+searching
+sorting
+greedy
+dp
+graphs
+trees
+dsu
+segment-tree
+math
+number-theory
+combinatorics
+strings
+geometry
+constructive
+implementation
