@@ -9,6 +9,7 @@ import frontmatter
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TAGS_FILE = ROOT / "scripts" / "tags.txt"
+LIBRARY_DIR = DOCS / "library"
 
 VERDICTS = {"AC", "WA", "TLE", "HINT", "UPSOLVED"}
 REQUIRED_PROBLEM = {
@@ -19,6 +20,8 @@ REQUIRED_PROBLEM = {
     "verdict",
     "solved_on",
 }
+REQUIRED_THEORY = {"title", "summary", "tags", "slug"}
+REQUIRED_LIBRARY = {"title", "summary", "tags"}
 
 
 def load_tags() -> set[str]:
@@ -111,22 +114,38 @@ def check_problem(path: Path, tags: set[str], slugs: set[str]) -> list[str]:
     return errors
 
 
-def check_theory(path: Path, tags: set[str]) -> tuple[list[str], str | None]:
+def _check_common(metadata: dict, required: set[str], label: str, tags: set[str]) -> list[str]:
     errors: list[str] = []
+    for field in sorted(required - metadata.keys()):
+        errors.append(f"{label}: missing required field '{field}'")
+    for field in ("title", "summary", "slug"):
+        value = metadata.get(field)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            errors.append(f"{label}: '{field}' must be a non-empty string when present")
+    page_tags = metadata.get("tags")
+    if page_tags is not None and (not isinstance(page_tags, list) or not page_tags):
+        errors.append(f"{label}: 'tags' must be a non-empty list")
+    elif isinstance(page_tags, list):
+        for tag in page_tags:
+            if not isinstance(tag, str):
+                errors.append(f"{label}: tags must be strings")
+            elif tag not in tags:
+                errors.append(f"{label}: unknown tag '{tag}'")
+    return errors
+
+
+def check_theory(path: Path, tags: set[str]) -> tuple[list[str], str | None]:
     metadata = load_yaml(path)
     label = path.relative_to(ROOT).as_posix()
+    errors = _check_common(metadata, REQUIRED_THEORY, label, tags)
+    slug = metadata.get("slug")
+    return errors, slug if isinstance(slug, str) and slug else None
 
-    if not isinstance(metadata.get("slug"), str) or not metadata["slug"]:
-        errors.append(f"{label}: missing required field 'slug'")
-    page_tags = metadata.get("tags")
-    if not isinstance(page_tags, list) or not page_tags:
-        errors.append(f"{label}: 'tags' must be a non-empty list")
-    else:
-        for tag in page_tags:
-            if tag not in tags:
-                errors.append(f"{label}: unknown tag '{tag}'")
 
-    return errors, metadata.get("slug") if isinstance(metadata.get("slug"), str) else None
+def check_library(path: Path, tags: set[str]) -> list[str]:
+    metadata = load_yaml(path)
+    label = path.relative_to(ROOT).as_posix()
+    return _check_common(metadata, REQUIRED_LIBRARY, label, tags)
 
 
 def main() -> int:
@@ -152,6 +171,14 @@ def main() -> int:
                 errors.append(f"{path.relative_to(ROOT)}: duplicate theory slug '{slug}'")
             slugs.add(slug)
 
+    library_paths = sorted(
+        path
+        for path in (docs / "library").rglob("*.md")
+        if path.name != "index.md"
+    )
+    for path in library_paths:
+        errors.extend(check_library(path, tags))
+
     problem_paths = sorted(
         path
         for path in (docs / "problems").rglob("*.md")
@@ -174,7 +201,8 @@ def main() -> int:
 
     print(
         f"Frontmatter OK: {len(theory_paths)} theory page(s), "
-        f"{len(problem_paths)} problem note(s), {len(tags)} known tag(s)."
+        f"{len(problem_paths)} problem note(s), {len(library_paths)} library snippet(s), "
+        f"{len(tags)} known tag(s)."
     )
     return 0
 

@@ -1,6 +1,6 @@
-# Project X: Styling Plan
+# HolmesDB: Styling Plan
 
-> A minimal, programmer-flavored visual system for the Project X site: calm surfaces, a monospace voice for structure, a serif voice for reading, and one accent color.
+> A minimal, programmer-flavored visual system for the HolmesDB site: calm surfaces, a monospace voice for structure, a serif voice for reading, and one accent color.
 
 Status: **proposal**. Last updated: 2026-11-29.
 
@@ -177,7 +177,7 @@ Create `docs/stylesheets/px-theme.css` and list it **after** `extra.css` in `mkd
 
 ```css
 /* ============================================================
-   Project X: terminal-paper theme
+   HolmesDB: terminal-paper theme
    Loaded after extra.css. CSS variables only; no template overrides.
    ============================================================ */
 

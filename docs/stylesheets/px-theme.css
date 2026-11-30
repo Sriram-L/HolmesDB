@@ -1,5 +1,5 @@
 /* ============================================================
-   Project X: terminal-paper theme
+   HolmesDB: terminal-paper theme
    Loaded after extra.css. CSS variables only; no template overrides.
    ============================================================ */
 
@@ -128,6 +128,12 @@ body { font-family: var(--px-ui-font); }
 .md-tabs,
 .md-nav { font-size: 0.68rem; }
 
+.md-nav__link .md-typeset {
+  font-family: var(--px-ui-font);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
 .md-tabs__link--active {
   color: var(--px-accent);
   opacity: 1;
@@ -139,6 +145,14 @@ body { font-family: var(--px-ui-font); }
 .md-header__button[for="__drawer"],
 .md-header__button.md-logo,
 .md-nav__button.md-logo { display: none; }
+
+.md-header .md-grid { max-width: none; }
+.md-header__inner { padding-right: 0; }
+.md-header__source { display: none; }
+.md-search { flex: 0 0 auto; max-width: none; }
+.md-search__button,
+.md-search__form,
+.md-search__input { width: 8.9rem; max-width: none; }
 
 /* ---------- reading column ---------- */
 .md-typeset { font-family: var(--px-serif); text-align: left; hyphens: manual; }

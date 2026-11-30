@@ -1,4 +1,4 @@
-site_name: Project X
+site_name: HolmesDB
 site_description: A personal competitive-programming knowledge base
 docs_dir: docs
 site_dir: site
@@ -36,6 +36,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Adding content: how-to.md
   - Theory:
       - theory/index.md
       - Binary search: theory/searching/binary-search.md

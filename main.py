@@ -9,6 +9,8 @@ import frontmatter
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 PROBLEMS_DIR = DOCS / "problems"
+THEORY_DIR = DOCS / "theory"
+LIBRARY_DIR = DOCS / "library"
 
 PLATFORM_SHORT = {
     "Codeforces": "CF",
@@ -16,24 +18,37 @@ PLATFORM_SHORT = {
     "CSES": "CSES",
 }
 
+THEORY_CATEGORY_LABELS = {
+    "searching": "Searching",
+    "data-structures": "Data structures",
+    "graphs": "Graphs",
+    "dp": "Dynamic programming",
+    "math": "Math",
+}
+
 
 def _metadata(path: Path) -> dict:
     return frontmatter.load(str(path)).metadata
 
 
-def _problem_records() -> list[tuple[dict, str]]:
-    if not PROBLEMS_DIR.is_dir():
+def _records_in(directory: Path) -> list[tuple[dict, str]]:
+    if not directory.is_dir():
         return []
 
     records = []
-    for path in sorted(PROBLEMS_DIR.rglob("*.md")):
+    for path in sorted(directory.rglob("*.md")):
         if path.name == "index.md":
             continue
-        metadata = _metadata(path)
-        if not metadata.get("problem_id"):
-            continue
-        records.append((metadata, path.relative_to(DOCS).as_posix()))
+        records.append((_metadata(path), path.relative_to(DOCS).as_posix()))
     return records
+
+
+def _problem_records() -> list[tuple[dict, str]]:
+    return [
+        record
+        for record in _records_in(PROBLEMS_DIR)
+        if record[0].get("problem_id")
+    ]
 
 
 def _as_list(value) -> list:
@@ -104,6 +119,10 @@ def _rating_bucket(value) -> str:
 
 def _cell(value) -> str:
     return html.escape(str(value), quote=True)
+
+
+def _md_text(value) -> str:
+    return _cell(value).replace("[", "\\[").replace("]", "\\]")
 
 
 VERDICT_CLASSES = {
@@ -254,3 +273,41 @@ def define_env(env) -> None:
 
         lines.extend(["</tbody>", "</table>"])
         return "\n".join(filters + lines)
+
+    @env.macro
+    def theory_index() -> str:
+        lines: list[str] = []
+        for folder, label in THEORY_CATEGORY_LABELS.items():
+            lines.append(f"## {label}")
+            records = _records_in(THEORY_DIR / folder)
+            if not records:
+                lines.append("_No articles yet._")
+            else:
+                for metadata, src_uri in records:
+                    title = metadata.get("title") or _pretty_uri(src_uri).rsplit("/", 1)[-1].replace("-", " ").title()
+                    summary = metadata.get("summary") or ""
+                    line = f"- [{_md_text(title)}]({_md_href(env, src_uri)})"
+                    if summary:
+                        line += f" — {_md_text(summary)}"
+                    lines.append(line)
+            lines.append("")
+        return "\n".join(lines).rstrip()
+
+    @env.macro
+    def library_index() -> str:
+        records = sorted(
+            _records_in(LIBRARY_DIR),
+            key=lambda record: str(record[0].get("title", "")).lower(),
+        )
+        if not records:
+            return "_No library snippets yet._"
+
+        lines: list[str] = []
+        for metadata, src_uri in records:
+            title = metadata.get("title") or _pretty_uri(src_uri).rsplit("/", 1)[-1].replace("-", " ").title()
+            summary = metadata.get("summary") or ""
+            line = f"- [{_md_text(title)}]({_md_href(env, src_uri)})"
+            if summary:
+                line += f" — {_md_text(summary)}"
+            lines.append(line)
+        return "\n".join(lines)

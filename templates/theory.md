@@ -1,6 +1,8 @@
 ---
-tags: [__TAG__]
-slug: __SLUG__
+title: __TITLE_YAML__
+summary: __SUMMARY_YAML__
+tags: __TAGS__
+slug: __SLUG_YAML__
 ---
 
 # __TITLE__

@@ -1,4 +1,4 @@
-# Project X: Plan
+# HolmesDB: Plan
 
 > Working title. A personal competitive-programming knowledge base: a static docs site (in the style of cp-algorithms.com) with LaTeX-paper typography, rendered math, interactive code visualizers, per-problem logs, instant search, and tag-based querying.
 
@@ -60,48 +60,49 @@ Status: **building (M0-M7, M9, M11 done; M8 and M10/V8 pending)**. Last updated:
 ## 4. Repository layout
 
 ```
-project-x/
-├── plan.md
+holmesdb/
+├── plan.md, styling.md, visualizer.md
 ├── mkdocs.yml
-├── main.py                       # macros-plugin hooks (practice lists, tables)
+├── main.py                       # macros: tables, generated indexes, practice lists
 ├── requirements.txt
-├── Makefile                      # traces, serve, build
+├── Makefile                      # check, traces, serve, build, fonts
 ├── traces/                       # visualizer trace generators (see visualizer.md)
 │   ├── build.py                  # runs every generator, writes docs/**/viz/*.json
-│   ├── viz.py                    # helper library (region loader, highlighter, Trace)
-│   ├── binary_search.py          # generator for one trace
-│   └── src/binary_search.cpp     # the C++ shown on the page and in the visualizer
+│   ├── viz.py                    # region loader, highlighter, Trace
+│   ├── binary_search.py
+│   └── src/binary_search.cpp
 ├── scripts/
-│   ├── new_problem.py            # optional scaffold: python scripts/new_problem.py cf 1850 D
-│   └── check_frontmatter.py      # validates required fields and known tags
+│   ├── check_frontmatter.py      # validates problems, theory, library, and tags
+│   ├── new_problem.py            # python scripts/new_problem.py cf 1850 D
+│   ├── new_theory.py             # python scripts/new_theory.py searching first-true
+│   ├── new_library.py            # python scripts/new_library.py segment-tree
+│   └── tags.txt                  # controlled tag vocabulary
 ├── templates/
-│   ├── problem.md                # problem-note template
-│   ├── theory.md                 # theory-article template
-│   └── pandoc/                   # unused (PDF export dropped); safe to delete
-│       ├── paper.tex
-│       └── filters.lua
+│   ├── problem.md
+│   ├── theory.md
+│   └── library.md
 └── docs/
     ├── index.md
-    ├── tags.md                   # tags index page (tags plugin)
+    ├── how-to.md                 # where to add each kind of entry
+    ├── tags.md                   # generated tag page
     ├── theory/
+    │   ├── index.md              # generated index by category
     │   ├── searching/
     │   │   ├── binary-search.md
-    │   │   └── viz/binary-search.json   # generated trace, committed
-    │   ├── data-structures/
-    │   ├── graphs/
-    │   ├── dp/
-    │   └── math/
+    │   │   └── viz/binary-search.json
+    │   ├── data-structures/.gitkeep
+    │   ├── graphs/.gitkeep
+    │   ├── dp/.gitkeep
+    │   └── math/.gitkeep
     ├── problems/
-    │   ├── index.md              # generated table of all problems
+    │   ├── index.md              # generated table
     │   ├── codeforces/
-    │   ├── atcoder/
+    │   ├── atcoder/.gitkeep
     │   └── cses/
-    ├── library/                  # reusable code templates (DSU, segtree, ...)
-    ├── stylesheets/extra.css
-    ├── stylesheets/px-theme.css  # terminal-paper palette
-    ├── stylesheets/px-viz.css    # visualizer theme (tokens from px-theme.css), loaded last
-    ├── javascripts/mathjax.js
-    ├── javascripts/visualizer.js # the step-through widget
+    ├── library/                  # reusable snippets; index.md is generated
+    ├── stylesheets/              # extra.css, px-theme.css, px-viz.css
+    ├── javascripts/              # mathjax.js, tables.js, visualizer.js
+    └── fonts/                    # self-hosted JetBrains Mono / Source Serif 4
     └── fonts/                    # self-hosted JetBrains Mono + Source Serif 4 .woff2
 ```
 
@@ -254,7 +255,7 @@ All derived content is produced at build time via `main.py` (macros plugin), so 
 ## 9. Draft `mkdocs.yml`
 
 ```yaml
-site_name: Project X
+site_name: HolmesDB
 site_description: Competitive programming notes
 docs_dir: docs
 
@@ -352,7 +353,7 @@ document$.subscribe(() => {
 
 ## 11. PDF export
 
-**Not planned.** The Pandoc template and Lua filter from M6 are unused. Delete `templates/pandoc/` and the `make pdf` target when convenient. Nothing in the visualizer depends on them.
+**Not planned.** The Pandoc template, Lua filter, and `make pdf` target were removed. Nothing in the visualizer depends on them.
 
 ---
 
@@ -364,13 +365,15 @@ document$.subscribe(() => {
 
 ---
 
-## 13. Daily workflow (target)
+## 13. Daily workflow
 
-1. Solve a problem.
-2. `python scripts/new_problem.py cf 1850 D` (or copy `templates/problem.md`).
-3. Fill in insight, approach, mistakes, and code, and set the `theory:` and `tags:` fields.
-4. If a step-through helps, add a trace (see `visualizer.md` section 7) and run `make traces`.
-5. `zensical serve` to check it. Commit.
+See `docs/how-to.md` for the folder/command table. In short:
+
+1. Solve a problem; scaffold with `python scripts/new_problem.py cf 1850 D`.
+2. Fill in insight, approach, mistakes, and code, and set the `theory:` and `tags:` fields.
+3. Add theory with `python scripts/new_theory.py <category> <slug>` and code with `python scripts/new_library.py <name>`.
+4. If a step-through helps, add a trace under `traces/` and run `make traces`.
+5. `make check && make build`, then `make serve` to review. Commit.
 6. Weekly: refine one theory page, using the problems solved that week as material.
 
 ---

@@ -2,7 +2,7 @@
 title: Home
 ---
 
-# Project X
+# HolmesDB
 
 A personal knowledge base for competitive programming: short problem logs, careful theory articles, and a searchable index of everything solved.
 
@@ -14,6 +14,7 @@ The site is built from plain Markdown. Derived content—practice lists, the pro
 - [Problem log](problems/index.md) — filterable table of solved problems.
 - [Library](library/index.md) — reusable code templates.
 - [Tags](tags.md) — browse by topic.
+- [Adding content](how-to.md) — where to put a new problem, theory article, or library snippet.
 
 ## What a note looks like
 

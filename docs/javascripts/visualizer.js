@@ -2,7 +2,7 @@
   "use strict";
 
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var CELL = 36, GAP = 4, PAD = 30, CELL_H = 36;
+  var CELL = 42, GAP = 5, PAD = 36, CELL_H = 42, HEIGHT = 144;
   var COLORS = { accent: "c-accent", blue: "c-blue", green: "c-green", orange: "c-orange", muted: "c-muted" };
   var cache = new Map();
 
@@ -273,7 +273,7 @@
     var n = values.length;
     var width = PAD * 2 + n * CELL + Math.max(0, n - 1) * GAP;
     var graphic = svg("svg", {
-      width: width, height: 124, viewBox: "0 0 " + width + " 124",
+      width: width, height: HEIGHT, viewBox: "0 0 " + width + " " + HEIGHT,
       role: "img", "aria-label": "array view"
     });
     var live = frame.live || [0, n];
@@ -287,10 +287,10 @@
       if (probes.indexOf(k) >= 0) cls += " is-probe";
       if (answers.indexOf(k) >= 0) cls += " is-answer";
       var cell = svg("g", { "class": cls });
-      cell.appendChild(svg("rect", { x: x, y: 24, width: CELL, height: CELL_H, rx: 2 }));
-      cell.appendChild(svg("text", { x: x + CELL / 2, y: 24 + CELL_H / 2 }, values[k]));
+      cell.appendChild(svg("rect", { x: x, y: 28, width: CELL, height: CELL_H, rx: 2 }));
+      cell.appendChild(svg("text", { x: x + CELL / 2, y: 28 + CELL_H / 2 }, values[k]));
       graphic.appendChild(cell);
-      graphic.appendChild(svg("text", { "class": "idx", x: x + CELL / 2, y: 76 }, k));
+      graphic.appendChild(svg("text", { "class": "idx", x: x + CELL / 2, y: 84 }, k));
     }
 
     var names = Object.keys(data.pointers || {});
@@ -309,8 +309,7 @@
       var namesHere = boundaries[key];
       var color = COLORS[data.pointers[namesHere[0]].color] || "c-accent";
       var ptr = svg("g", { "class": "ptr " + color });
-      ptr.appendChild(svg("line", { x1: x, y1: 4, x2: x, y2: 66 }));
-      ptr.appendChild(svg("text", { x: x, y: 16, "text-anchor": "middle" }, namesHere.join("=")));
+      ptr.appendChild(svg("text", { x: x, y: 18, "text-anchor": "middle" }, namesHere.join("=")));
       graphic.appendChild(ptr);
     });
 
@@ -321,9 +320,9 @@
       var namesHere = cells[key];
       var color = COLORS[data.pointers[namesHere[0]].color] || "c-blue";
       var ptr = svg("g", { "class": "ptr " + color });
-      ptr.appendChild(svg("line", { x1: x, y1: 64, x2: x, y2: 92 }));
-      ptr.appendChild(svg("polygon", { points: (x - 4) + ",92 " + (x + 4) + ",92 " + x + ",99" }));
-      ptr.appendChild(svg("text", { x: x, y: 114, "text-anchor": "middle" }, namesHere.join(",")));
+      ptr.appendChild(svg("line", { x1: x, y1: 74, x2: x, y2: 106 }));
+      ptr.appendChild(svg("polygon", { points: (x - 4) + ",106 " + (x + 4) + ",106 " + x + ",114" }));
+      ptr.appendChild(svg("text", { x: x, y: 132, "text-anchor": "middle" }, namesHere.join(",")));
       graphic.appendChild(ptr);
     });
 

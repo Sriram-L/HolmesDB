@@ -1,4 +1,6 @@
 ---
+title: Binary search
+summary: Finding a boundary of a monotone predicate.
 tags:
   - binary-search
   - searching

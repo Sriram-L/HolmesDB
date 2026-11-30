@@ -1,5 +1,6 @@
 ---
 title: first_true
+summary: One half-open binary-search template for arrays and answer spaces.
 tags: [binary-search, implementation]
 ---
 

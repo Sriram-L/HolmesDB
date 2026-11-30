@@ -1,4 +1,4 @@
-# Project X: Visualizer Plan
+# HolmesDB: Visualizer Plan
 
 > Interactive, theme-matched step-throughs of an algorithm on one fixed input, synced to the real solution code. Replaces the TikZ/LaTeX figure pipeline.
 
@@ -393,7 +393,7 @@ One JSON file per visualization. Every frame is a **complete snapshot** (no delt
 ## 6. Architecture and file layout
 
 ```
-project-x/
+holmesdb/
 ├── Makefile                          # traces, check-traces, serve, build
 ├── mkdocs.yml                        # snippets base_path, px-viz.css, visualizer.js
 ├── traces/
